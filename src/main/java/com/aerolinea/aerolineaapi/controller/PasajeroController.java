@@ -1,13 +1,11 @@
 package com.aerolinea.aerolineaapi.controller;
 
-
 import com.aerolinea.aerolineaapi.model.Pasajero;
-import com.aerolinea.aerolineaapi.repository.PasajeroRepository;
 import com.aerolinea.aerolineaapi.service.PasajeroService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -20,10 +18,45 @@ public class PasajeroController {
     @Autowired
     public PasajeroController(PasajeroService pasajeroService) {
         this.pasajeroService = pasajeroService;
+
     }
 
     @GetMapping
-    public List<Pasajero> obtenerTodosLosPasajeros(){
-        return pasajeroService.findAll();
+    public ResponseEntity<List<Pasajero>> obtenerTodos() {
+        return ResponseEntity.ok(pasajeroService.findAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Pasajero> obtenerPorId(@PathVariable Long id) {
+        Pasajero pasajero = pasajeroService.findById(id);
+        if (pasajero == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(pasajero);
+    }
+
+    @PostMapping
+    public ResponseEntity<Pasajero> crear(@RequestBody Pasajero pasajero) {
+        Pasajero nuevo = pasajeroService.save(pasajero);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(nuevo);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Pasajero> actualizar(@PathVariable Long id, @RequestBody Pasajero datos) {
+        Pasajero actualizado = pasajeroService.update(id, datos);
+        if (actualizado == null) {
+
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(actualizado);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+        pasajeroService.delete(id);
+
+        return ResponseEntity.noContent().build();
     }
 }

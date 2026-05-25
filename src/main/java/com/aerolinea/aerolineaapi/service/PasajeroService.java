@@ -1,6 +1,7 @@
 package com.aerolinea.aerolineaapi.service;
 
 import com.aerolinea.aerolineaapi.model.Pasajero;
+import com.aerolinea.aerolineaapi.model.Vuelo;
 import com.aerolinea.aerolineaapi.repository.PasajeroRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,4 +27,26 @@ public class PasajeroService {
         return pasajeroRepository.save((pasajero));
     }
 
+
+    public Pasajero findById(Long id) {
+        return pasajeroRepository.findById(id).orElse(null);
+    }
+
+    public Pasajero update(Long id, Pasajero datosNuevos) {
+        Pasajero pasajeroExistente = findById(id);
+        if (pasajeroExistente == null) {
+            return null;
+        }
+
+        pasajeroExistente.setNombre(datosNuevos.getNombre());
+        pasajeroExistente.setApellido(datosNuevos.getApellido());
+        pasajeroExistente.setDocumento(datosNuevos.getDocumento());
+        pasajeroExistente.setEmail(datosNuevos.getEmail());
+
+        return pasajeroRepository.save(pasajeroExistente);
+    }
+
+    public void delete(Long id) {
+        pasajeroRepository.deleteById(id);
+    }
 }

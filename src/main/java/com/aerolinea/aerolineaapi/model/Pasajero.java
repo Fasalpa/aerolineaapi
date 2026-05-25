@@ -8,8 +8,7 @@ public class Pasajero {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
-
+    private Long id;
     @Column(nullable = false)
     private String nombre;
 
@@ -25,7 +24,7 @@ public class Pasajero {
     public Pasajero() {
     }
 
-    public Pasajero(int id, String nombre, String apellido, String documento, String email) {
+    public Pasajero(Long id, String nombre, String apellido, String documento, String email) {
         this.id = id;
         this.nombre = nombre;
         this.apellido = apellido;
@@ -33,11 +32,11 @@ public class Pasajero {
         this.email = email;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
